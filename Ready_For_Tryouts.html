@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>6-Week Soccer Tryout Prep Program</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+--bg: #000000;
+--surface: #0a0a0a;
+--surface2: #0f0f0f;
+--border: #1e3820;
+--green: #3ddc6e;
+--green-dim: #2a9e4e;
+--green-glow: rgba(61,220,110,0.15);
+--text: #ffffff;
+--text-dim: #aaaaaa;
+--white: #ffffff;
+}
+
+- { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+background: #000000 !important;
+color: #ffffff !important;
+font-family: ‘Barlow’, sans-serif;
+min-height: 100vh;
+overflow-x: hidden;
+}
+
+/* ── Header ── */
+.header {
+background: linear-gradient(160deg, #0a1f0a 0%, #061006 100%);
+border-bottom: 1px solid var(–border);
+padding: 28px 16px 20px;
+text-align: center;
+position: relative;
+overflow: hidden;
+}
+.header::before {
+content: ‘’;
+position: absolute;
+inset: 0;
+background: radial-gradient(ellipse at 50% 0%, rgba(61,220,110,0.08) 0%, transparent 65%);
+pointer-events: none;
+}
+.header-eyebrow {
+font-family: ‘Barlow Condensed’, sans-serif;
+font-size: 11px;
+letter-spacing: 4px;
+color: var(–green);
+text-transform: uppercase;
+margin-bottom: 6px;
+opacity: 0.85;
+}
+.header-title {
+font-family: ‘Barlow Condensed’, sans-serif;
+font-size: clamp(26px, 7vw, 44px);
+font-weight: 800;
+color: var(–white);
+line-height: 1.0;
+letter-spacing: -0.5px;
+}
+.header-title span { color: var(–green); }
+.header-sub {
+margin-top: 8px;
+font-size: 13px;
+color: #aaaaaa;
+font-weight: 500;
+}
+.legend {
+display: flex;
+flex-wrap: wrap;
+gap: 6px;
+justify-content: center;
+margin-top: 16px;
+}
+.legend-pill {
+display: inline-flex;
+align-items: center;
+gap: 5px;
+border-radius: 20px;
+padding: 4px 10px;
+font-size: 11px;
+font-weight: 600;
+font-family: ‘Barlow Condensed’, sans-serif;
+letter-spacing: 0.5px;
+border: 1px solid;
+}
+.legend-dot { width: 6px; height: 6px; border-radius: 50%; }
+
+/* ── Week Tabs ── */
+.week-tabs-wrap {
+position: sticky;
+top: 0;
+z-index: 100;
+background: #000000 !important;
+border-bottom: 1px solid var(–border);
+overflow-x: auto;
+-webkit-overflow-scrolling: touch;
+scrollbar-width: none;
+}
+.week-tabs-wrap::-webkit-scrollbar { display: none; }
+.week-tabs {
+display: flex;
+min-width: max-content;
+padding: 10px 12px;
+gap: 6px;
+}
+.week-tab {
+flex-shrink: 0;
+padding: 8px 14px;
+border-radius: 8px;
+border: 1px solid var(–border);
+background: var(–surface);
+color: #aaaaaa;
+font-family: ‘Barlow Condensed’, sans-serif;
+font-size: 13px;
+font-weight: 600;
+letter-spacing: 0.3px;
+cursor: pointer;
+transition: all 0.18s;
+text-align: center;
+white-space: nowrap;
+-webkit-tap-highlight-color: transparent;
+}
+.week-tab .tab-sub {
+font-size: 10px;
+font-weight: 400;
+opacity: 0.7;
+display: block;
+margin-top: 1px;
+}
+.week-tab.active {
+background: var(–surface2);
+border-color: var(–green);
+color: var(–green);
+}
+.week-tab:active { opacity: 0.7; }
+
+/* ── Week Panel ── */
+.week-panel { display: none; }
+.week-panel.active { display: block; }
+
+.week-header {
+background: linear-gradient(135deg, #0a1f0a, #061006);
+border-bottom: 1px solid var(–border);
+padding: 16px;
+}
+.week-title {
+font-family: ‘Barlow Condensed’, sans-serif;
+font-size: 22px;
+font-weight: 800;
+color: var(–white);
+letter-spacing: -0.3px;
+}
+.week-dates { font-size: 12px; color: var(–green); font-weight: 600; margin-top: 2px; }
+.week-focus { font-size: 12px; color: var(–text-dim); margin-top: 4px; line-height: 1.5; }
+
+/* ── Days ── */
+.days-list { padding: 12px 12px 32px; display: flex; flex-direction: column; gap: 8px; }
+
+.day-card {
+border-radius: 12px;
+border: 1px solid;
+overflow: hidden;
+transition: all 0.2s;
+}
+.day-header {
+display: flex;
+align-items: center;
+gap: 10px;
+padding: 12px 14px;
+cursor: pointer;
+-webkit-tap-highlight-color: transparent;
+user-select: none;
+}
+.day-dot {
+width: 8px; height: 8px;
+border-radius: 50%;
+flex-shrink: 0;
+}
+.day-info { flex: 1; min-width: 0; }
+.day-date { font-size: 11px; color: var(–text-dim); font-weight: 500; }
+.day-label {
+font-family: ‘Barlow Condensed’, sans-serif;
+font-size: 17px;
+font-weight: 700;
+color: var(–white);
+line-height: 1.1;
+}
+.day-meta { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.day-duration { font-size: 11px; color: var(–text-dim); }
+.intensity-badge {
+font-family: ‘Barlow Condensed’, sans-serif;
+font-size: 11px;
+font-weight: 700;
+letter-spacing: 0.3px;
+padding: 2px 8px;
+border-radius: 10px;
+border: 1px solid;
+}
+.day-chevron {
+font-size: 14px;
+color: #aaaaaa;
+transition: transform 0.22s;
+flex-shrink: 0;
+margin-left: 4px;
+}
+.day-card.open .day-chevron { transform: rotate(180deg); }
+
+/* ── Sessions ── */
+.day-body { display: none; padding: 0 14px 14px; }
+.day-card.open .day-body { display: block; }
+
+.session-block {
+margin-top: 10px;
+background: rgba(0,0,0,0.25);
+border-radius: 8px;
+overflow: hidden;
+}
+.session-name-row {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 8px 12px 6px;
+border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.session-name {
+font-family: ‘Barlow Condensed’, sans-serif;
+font-size: 14px;
+font-weight: 700;
+letter-spacing: 0.3px;
+}
+.session-time { font-size: 11px; color: var(–text-dim); }
+.session-items { padding: 6px 12px 8px; }
+.session-item {
+font-size: 13px;
+color: #ffffff;
+padding: 3px 0;
+padding-left: 14px;
+position: relative;
+line-height: 1.45;
+}
+.session-item::before {
+content: ‘›’;
+position: absolute;
+left: 2px;
+color: #aaaaaa;
+font-size: 14px;
+line-height: 1.3;
+}
+
+/* ── Type color themes ── */
+.type-technical { –type-bg: #0f2010; –type-border: rgba(61,220,110,0.2); –type-accent: #3ddc6e; }
+.type-fitness { –type-bg: #0a1428; –type-border: rgba(96,165,250,0.2); –type-accent: #60a5fa; }
+.type-recovery { –type-bg: #1e0a0a; –type-border: rgba(248,113,113,0.2); –type-accent: #f87171; }
+.type-scrimmage { –type-bg: #1e1400; –type-border: rgba(251,191,36,0.2); –type-accent: #fbbf24; }
+.type-rest { –type-bg: #160a1e; –type-border: rgba(167,139,250,0.2); –type-accent: #a78bfa; }
+.type-tryout { –type-bg: #1e0c00; –type-border: rgba(251,146,60,0.25); –type-accent: #fb923c; }
+
+.day-card { background: var(–type-bg); border-color: var(–type-border); }
+.day-dot { background: var(–type-accent); box-shadow: 0 0 8px var(–type-accent); }
+.session-name { color: var(–type-accent); }
+
+/* ── Intensity colors ── */
+.int-very-high { color: #ef4444; border-color: rgba(239,68,68,0.3); background: rgba(239,68,68,0.08); }
+.int-high { color: #f97316; border-color: rgba(249,115,22,0.3); background: rgba(249,115,22,0.08); }
+.int-med-high { color: #eab308; border-color: rgba(234,179,8,0.3); background: rgba(234,179,8,0.08); }
+.int-medium { color: #22c55e; border-color: rgba(34,197,94,0.3); background: rgba(34,197,94,0.08); }
+.int-low-med { color: #3b82f6; border-color: rgba(59,130,246,0.3); background: rgba(59,130,246,0.08); }
+.int-low { color: #a78bfa; border-color: rgba(167,139,250,0.3); background: rgba(167,139,250,0.08); }
+.int-rest { color: #9ca3af; border-color: rgba(156,163,175,0.3); background: rgba(156,163,175,0.08); }
+.int-max { color: #ef4444; border-color: rgba(239,68,68,0.3); background: rgba(239,68,68,0.08); }
+
+/* ── Notes section ── */
+.notes-section {
+margin: 0 12px 32px;
+border: 1px solid var(–border);
+border-radius: 12px;
+overflow: hidden;
+}
+.notes-header {
+background: var(–surface2);
+padding: 12px 16px;
+font-family: ‘Barlow Condensed’, sans-serif;
+font-size: 14px;
+font-weight: 700;
+letter-spacing: 2px;
+color: var(–green);
+text-transform: uppercase;
+}
+.note-row {
+display: flex;
+gap: 0;
+border-top: 1px solid var(–border);
+}
+.note-label {
+width: 100px;
+flex-shrink: 0;
+padding: 10px 12px;
+font-family: ‘Barlow Condensed’, sans-serif;
+font-size: 13px;
+font-weight: 700;
+color: var(–green);
+background: var(–surface);
+border-right: 1px solid var(–border);
+}
+.note-text {
+padding: 10px 12px;
+font-size: 12.5px;
+color: #aaaaaa;
+line-height: 1.5;
+}
+
+/* ── Footer ── */
+.footer {
+text-align: center;
+padding: 20px 16px 40px;
+font-size: 11px;
+color: #aaaaaa;
+border-top: 1px solid var(–border);
+opacity: 0.6;
+}
+
+/* ── Animations ── */
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(8px); }
+to { opacity: 1; transform: translateY(0); }
+}
+.week-panel.active { animation: fadeIn 0.2s ease; }
+</style>
+<meta name="color-scheme" content="dark">
+
+</head>
+<body>
+
+<div class="header">
+<div class="header-eyebrow">Competitive Youth Soccer · Ages 13–15</div>
+<div class="header-title">6-Week <span>Tryout</span> Prep</div>
+<div class="header-sub">Evening Sessions</div>
+<div class="legend">
+<span class="legend-pill" style="background:#0f2010;border-color:rgba(61,220,110,0.3);color:#3ddc6e"><span class="legend-dot" style="background:#3ddc6e"></span>Technical</span>
+<span class="legend-pill" style="background:#0a1428;border-color:rgba(96,165,250,0.3);color:#60a5fa"><span class="legend-dot" style="background:#60a5fa"></span>Fitness</span>
+<span class="legend-pill" style="background:#1e0a0a;border-color:rgba(248,113,113,0.3);color:#f87171"><span class="legend-dot" style="background:#f87171"></span>Recovery</span>
+<span class="legend-pill" style="background:#1e1400;border-color:rgba(251,191,36,0.3);color:#fbbf24"><span class="legend-dot" style="background:#fbbf24"></span>Scrimmage</span>
+<span class="legend-pill" style="background:#160a1e;border-color:rgba(167,139,250,0.3);color:#a78bfa"><span class="legend-dot" style="background:#a78bfa"></span>Rest</span>
+<span class="legend-pill" style="background:#1e0c00;border-color:rgba(251,146,60,0.3);color:#fb923c"><span class="legend-dot" style="background:#fb923c"></span>Tryout</span>
+</div>
+</div>
+
+<div class="week-tabs-wrap">
+<div class="week-tabs" id="weekTabs"></div>
+</div>
+
+<div id="weekPanels"></div>
+
+<script>
+const weeks = [
+{
+name:"Week 1", dates:"Days 1–7", theme:"Foundation & Movement",
+focus:"Establishing aerobic base, movement patterns, and ball mastery",
+days:[
+{day:"Monday",type:"technical",label:"Ball Mastery + Core",duration:"50 min",intensity:"Medium",
+sessions:[
+{name:"Dynamic Warm-Up",time:"10 min",items:["High knees × 2 laps","Butt kicks × 2 laps","Hip circles × 10 each","Lateral shuffles × 2 laps","Leg swings × 10 each leg"]},
+{name:"Ball Mastery Circuit",time:"25 min",items:["Sole rolls (stationary) 1 min","Inside-outside touches 1 min","Toe taps 1 min","Maradona turns × 10 each side","V-pulls × 10 each side","Roulette turns × 8 each side","Cruyff turns × 8 each side","Dribble slalom through cones × 6 passes"]},
+{name:"Core Circuit (2 rounds)",time:"12 min",items:["Plank 45 sec","Side plank 30 sec each","Dead bugs × 12","Glute bridges × 15","Bicycle crunches × 20"]},
+{name:"Cool-Down Stretch",time:"3 min",items:["Hip flexor stretch 30 sec each","Quad stretch 30 sec each","Hamstring stretch 30 sec each"]},
+]},
+{day:"Tuesday",type:"fitness",label:"Aerobic Run + Agility",duration:"55 min",intensity:"Medium-High",
+sessions:[
+{name:"Warm-Up",time:"8 min",items:["Easy jog 5 min","Dynamic stretching 3 min"]},
+{name:"Aerobic Run",time:"20 min",items:["Steady-state run at conversational pace (~65-70% max HR)","Focus on breathing rhythm and posture","Aim for 2.5–3 miles"]},
+{name:"Agility Ladder Drills (3 rounds)",time:"18 min",items:["1-in, 1-out × 3 passes","2-in, 2-out × 3 passes","Lateral icky shuffle × 3 passes","In-in, out-out × 3 passes","Rest 60 sec between rounds"]},
+{name:"Cool-Down",time:"9 min",items:["Easy walk 3 min","Full lower-body stretch"]},
+]},
+{day:"Wednesday",type:"recovery",label:"Active Recovery",duration:"30 min",intensity:"Low",
+sessions:[
+{name:"Light Activity",time:"20 min",items:["Easy walk or light bike ride","Focus on legs — no sprinting","Optional: yoga or foam rolling"]},
+{name:"Mobility Work",time:"10 min",items:["Pigeon pose 60 sec each side","World's greatest stretch × 5 each","Thoracic rotations × 10 each side"]},
+]},
+{day:"Thursday",type:"technical",label:"Passing & Receiving",duration:"55 min",intensity:"Medium",
+sessions:[
+{name:"Warm-Up",time:"10 min",items:["Jog + dynamic movements","Rondo 4v1 (if multiple players)"]},
+{name:"Passing Technique",time:"25 min",items:["Inside foot passes vs. wall × 50 each foot","Outside foot passes × 30 each foot","One-touch wall passes × 40","Receiving with sole, then pass × 30 reps","Long driven passes (15+ yards) × 20 each foot"]},
+{name:"First Touch Circuit",time:"15 min",items:["Toss ball up → receive on thigh → volley × 15","Wall pass → receive on the move × 20","Aerial receive → control → dribble × 15","Chest control → volley × 10"]},
+{name:"Cool-Down",time:"5 min",items:["Shoulder/hip stretches","Neck rolls","Calf raises × 20"]},
+]},
+{day:"Friday",type:"fitness",label:"Speed & Intervals",duration:"50 min",intensity:"High",
+sessions:[
+{name:"Warm-Up",time:"12 min",items:["Easy jog 5 min","High knees × 20m","A-skips × 20m","B-skips × 20m","Strides × 3 @ 70%"]},
+{name:"Speed Intervals",time:"25 min",items:["6 × 40m sprints (90% effort) — rest 45 sec","4 × 60m at 85% — rest 60 sec","3 × 100m at 80% — rest 90 sec","Full recovery between sets (2 min)"]},
+{name:"Plyometrics (2 rounds)",time:"10 min",items:["Box jumps or tuck jumps × 8","Lateral bounds × 10 each side","Single-leg hops × 8 each leg","Broad jumps × 6"]},
+{name:"Cool-Down",time:"3 min",items:["Walk down, full stretch"]},
+]},
+{day:"Saturday",type:"scrimmage",label:"Scrimmage / Game Simulation",duration:"75 min",intensity:"High",
+sessions:[
+{name:"Warm-Up",time:"15 min",items:["Full team warm-up protocol","Positional rondos","Set piece review"]},
+{name:"Scrimmage or Pickup",time:"50 min",items:["Full or small-sided game (5v5 to 11v11)","Focus: high pressing, quick transitions","Rotate positions to expose players to different roles"]},
+{name:"Cool-Down & Review",time:"10 min",items:["Light jog","Team stretch","Brief coaching debrief"]},
+]},
+{day:"Sunday",type:"rest",label:"Full Rest",duration:"—",intensity:"Rest",
+sessions:[{name:"Rest Day",time:"—",items:["Complete rest or very light walk","Hydrate well","Prioritize 8–9 hrs of sleep","Foam roll if feeling tight"]}]},
+]
+},
+{
+name:"Week 2", dates:"Days 8–14", theme:"Strength & Endurance",
+focus:"Building muscular endurance, increasing cardiovascular load, 1v1 defending",
+days:[
+{day:"Monday",type:"technical",label:"1v1 Defending + Strength",duration:"55 min",intensity:"Medium-High",
+sessions:[
+{name:"Warm-Up",time:"10 min",items:["Dynamic movements","Resistance band walks × 15 each","Lateral shuffles"]},
+{name:"Defending Footwork Drills",time:"20 min",items:["Jockey stance & shuffle × 5 sets","Recovery sprint × 6 reps","Defending 1v1 simulations × 10 each side","Cut off angles drill × 10"]},
+{name:"Lower Body Strength (bodyweight)",time:"20 min",items:["Bulgarian split squats × 12 each leg × 3 sets","Single-leg RDL × 10 each × 3 sets","Lateral lunges × 12 each × 2 sets","Calf raises × 25 × 3 sets"]},
+{name:"Cool-Down",time:"5 min",items:["Hip flexor & quad stretch","Calf stretch 45 sec each"]},
+]},
+{day:"Tuesday",type:"fitness",label:"Tempo Runs",duration:"50 min",intensity:"Medium-High",
+sessions:[
+{name:"Warm-Up",time:"10 min",items:["Easy jog 5 min","Dynamic stretches","4 × 50m strides"]},
+{name:"Tempo Run Sets",time:"28 min",items:["3 × 8-min tempo runs at ~80% HR","Rest 2 min walk between sets","Controlled, sustained effort — not a sprint","Target ~6:30–7:30/mile pace (adjust per player)"]},
+{name:"Core Stability",time:"10 min",items:["Copenhagen adductor plank × 4 each","Single-leg glute bridge × 15 each","Hollow body hold × 30 sec × 3","Pallof press (band) × 12 each"]},
+{name:"Cool-Down",time:"2 min",items:["Full stretch"]},
+]},
+{day:"Wednesday",type:"recovery",label:"Active Recovery",duration:"30 min",intensity:"Low",
+sessions:[{name:"Recovery",time:"30 min",items:["Light swim or bike","Foam roll quads, IT band, calves","Optional: yoga flow for athletes"]}]},
+{day:"Thursday",type:"technical",label:"Shooting & Finishing",duration:"60 min",intensity:"Medium",
+sessions:[
+{name:"Warm-Up",time:"10 min",items:["Jog","Ball mastery warm-up 5 min"]},
+{name:"Shooting Technique",time:"30 min",items:["Inside foot shots from 12 yards × 15 each foot","Driven shots from 18 yards × 12 each foot","First-time volleys × 10 each","Finishing from cutbacks × 12","Headers from crosses × 10","Weak foot emphasis: 40% of all shots"]},
+{name:"Combination Play Finishing",time:"15 min",items:["Wall pass → shoot × 10","Through ball run-on → finish × 10","Dribble around cone → shoot near post × 8 each side"]},
+{name:"Cool-Down",time:"5 min",items:["Full stretch"]},
+]},
+{day:"Friday",type:"fitness",label:"HIIT + Plyometrics",duration:"50 min",intensity:"High",
+sessions:[
+{name:"Warm-Up",time:"10 min",items:["Jog","High knees, butt kicks, skips"]},
+{name:"HIIT Circuit (4 rounds)",time:"28 min",items:["Sprint 20m → backpedal 20m × 6 (40 sec on/20 sec rest)","Squat jumps × 10","Lateral sprint 10m → change direction × 6","Burpees × 8","Rest 90 sec between rounds"]},
+{name:"Explosive Power",time:"10 min",items:["Depth drops → broad jump × 6","Reactive sprint off coach cue × 8","Shuffle → sprint on whistle × 6"]},
+{name:"Cool-Down",time:"2 min",items:["Walk, breathe, stretch"]},
+]},
+{day:"Saturday",type:"scrimmage",label:"Scrimmage / Positional Work",duration:"75 min",intensity:"High",
+sessions:[
+{name:"Warm-Up",time:"15 min",items:["Full team protocol"]},
+{name:"Positional Scenarios",time:"20 min",items:["Overload drills (3v2, 4v3)","Defensive shape work","High press triggers"]},
+{name:"Full Scrimmage",time:"30 min",items:["Emphasize transition speed","Track pressing triggers"]},
+{name:"Cool-Down",time:"10 min",items:["Debrief & stretch"]},
+]},
+{day:"Sunday",type:"rest",label:"Full Rest",duration:"—",intensity:"Rest",
+sessions:[{name:"Rest Day",time:"—",items:["Full rest","Sleep & nutrition focus","Mental visualization: picture tryout scenarios"]}]},
+]
+},
+{
+name:"Week 3", dates:"Days 15–21", theme:"Power & Tactical Sharpness",
+focus:"Explosive power, decision-making under fatigue, tactical awareness",
+days:[
+{day:"Monday",type:"technical",label:"Dribbling Under Pressure",duration:"55 min",intensity:"Medium",
+sessions:[
+{name:"Warm-Up",time:"10 min",items:["Rondo warm-up or solo juggling"]},
+{name:"Dribbling Circuits",time:"30 min",items:["Cone slalom at speed × 8 passes","Change of direction (inside, outside, chop) × 10 each","Dribble + explosive burst past cone × 12","Carrying under time pressure × 6 timed reps","1v1 box dribbling × 10 each"]},
+{name:"Upper Body / Core",time:"12 min",items:["Push-ups × 20 × 3","Dips (on bench) × 12 × 3","Bent-over band rows × 15 × 3","Plank rotations × 10 each"]},
+{name:"Cool-Down",time:"3 min",items:["Shoulder & chest openers","Hip flexors"]},
+]},
+{day:"Tuesday",type:"fitness",label:"Long Run + Hill Work",duration:"55 min",intensity:"Medium-High",
+sessions:[
+{name:"Warm-Up",time:"8 min",items:["Easy jog"]},
+{name:"Continuous Run",time:"20 min",items:["Steady-state at 65–70% HR (3–4 miles)","Focus on posture and foot strike"]},
+{name:"Hill Sprints",time:"20 min",items:["8 × 30m hill sprints at 90%","Walk back down as rest","Focus: explosive knee drive and arm pump"]},
+{name:"Cool-Down",time:"7 min",items:["Walk, calves, hamstrings, quads"]},
+]},
+{day:"Wednesday",type:"recovery",label:"Active Recovery",duration:"30 min",intensity:"Low",
+sessions:[{name:"Recovery",time:"30 min",items:["Light activity","Foam rolling","Ice bath/cold shower if very sore"]}]},
+{day:"Thursday",type:"technical",label:"Set Pieces + Crossing",duration:"55 min",intensity:"Medium",
+sessions:[
+{name:"Warm-Up",time:"10 min",items:["Ball work & passing sequences"]},
+{name:"Crossing & Service",time:"20 min",items:["Inswinging crosses from right × 12","Outswinging crosses from left × 12","Driven low crosses × 10 each side","Whipped balls into channels × 10"]},
+{name:"Set Pieces",time:"20 min",items:["Corner kicks (near/far post delivery) × 10","Free kicks 20–25 yards: technique focus × 15","Throw-in long and short scenarios × 10"]},
+{name:"Cool-Down",time:"5 min",items:["Stretch, debrief"]},
+]},
+{day:"Friday",type:"fitness",label:"Match-Intensity Intervals",duration:"55 min",intensity:"High",
+sessions:[
+{name:"Warm-Up",time:"12 min",items:["Full activation protocol"]},
+{name:"Match Simulation Fitness",time:"30 min",items:["6 × 4-min intervals at ~85–90% HR","Rest 90 sec between","Include direction changes — not just straight running","Mimic pressing, tracking back, overlapping"]},
+{name:"Finishing Sprints",time:"10 min",items:["5 × 60m flat out — full rest between","Mental focus: pretend it's the 85th minute"]},
+{name:"Cool-Down",time:"3 min",items:["Walk, stretch"]},
+]},
+{day:"Saturday",type:"scrimmage",label:"Full Match Simulation",duration:"90 min",intensity:"High",
+sessions:[
+{name:"Warm-Up",time:"15 min",items:["Full protocol"]},
+{name:"2 × 35-min Halves",time:"70 min",items:["Treat as real match — intensity, communication, decisions","Coaching at halftime","Focus: pressing shape + transitions"]},
+{name:"Cool-Down",time:"5 min",items:["Full team stretch"]},
+]},
+{day:"Sunday",type:"rest",label:"Full Rest",duration:"—",intensity:"Rest",
+sessions:[{name:"Rest Day",time:"—",items:["Complete rest","Review video of Saturday scrimmage if recorded","Nutrition: refuel with protein + carbs"]}]},
+]
+},
+{
+name:"Week 4", dates:"Days 22–28", theme:"Peak Fitness Load",
+focus:"Highest intensity week — push aerobic and anaerobic limits, increase tactical reps",
+days:[
+{day:"Monday",type:"fitness",label:"Strength + Speed Combo",duration:"60 min",intensity:"High",
+sessions:[
+{name:"Warm-Up",time:"12 min",items:["Full dynamic warm-up","Resistance band activation"]},
+{name:"Strength Circuit (3 rounds)",time:"25 min",items:["Jump squats × 12","Single-leg RDL × 10 each","Nordic hamstring curls × 6 (band-assisted)","Lateral band walks × 15 each","Hip thrusts × 15"]},
+{name:"Speed Development",time:"18 min",items:["Resisted sprints (band) × 6 × 20m","Overspeed downhill runs × 4 × 30m (if available)","Flying 20s × 5 (10m build, 20m full speed)"]},
+{name:"Cool-Down",time:"5 min",items:["Foam roll + stretch"]},
+]},
+{day:"Tuesday",type:"fitness",label:"High-Intensity Intervals",duration:"50 min",intensity:"Very High",
+sessions:[
+{name:"Warm-Up",time:"10 min",items:["Jog + progressive strides"]},
+{name:"Beep Test / Yo-Yo Style",time:"25 min",items:["Shuttle runs 20m (progressive pace)","Or: 8 × 400m at 85–90% with 90 sec rest","Hardest fitness session of the program — push through"]},
+{name:"Core Finisher",time:"12 min",items:["V-sits × 15 × 3","Side plank with leg raise × 10 each","Mountain climbers × 30 sec × 3"]},
+{name:"Cool-Down",time:"3 min",items:["Walk, breathe, stretch"]},
+]},
+{day:"Wednesday",type:"recovery",label:"Active Recovery",duration:"30 min",intensity:"Low",
+sessions:[{name:"Recovery",time:"30 min",items:["Light walk or easy ride","Foam roll everything","Epsom salt bath if possible","Sleep: target 9 hours this week"]}]},
+{day:"Thursday",type:"technical",label:"Full Technical Session",duration:"65 min",intensity:"Medium-High",
+sessions:[
+{name:"Warm-Up",time:"10 min",items:["Ball mastery sequence"]},
+{name:"Combination Play",time:"30 min",items:["Wall passes into runs × 15 pairs","Third-man runs × 10 each role","Overlap + cutback combos × 12 pairs","Quick switch of play drills × 10"]},
+{name:"1v1, 2v2 Small-Sided",time:"20 min",items:["1v1 to goal (or gate) × 8 each","2v2 possession in tight space (5m box) × 6 rounds","Focus: quick decisions, physicality"]},
+{name:"Cool-Down",time:"5 min",items:["Stretch & talk through scenarios"]},
+]},
+{day:"Friday",type:"fitness",label:"Speed Endurance",duration:"50 min",intensity:"High",
+sessions:[
+{name:"Warm-Up",time:"10 min",items:["Full activation"]},
+{name:"Speed Endurance Sets",time:"30 min",items:["4 × 150m at 85% — rest 2 min","4 × 200m at 80% — rest 2.5 min","3 × 100m at 95% — rest 2 min","Simulate late-game fatigue runs"]},
+{name:"Agility Finisher",time:"8 min",items:["Cone T-drill × 5","5-10-5 shuttle × 6","Reactive agility with partner cues × 8"]},
+]},
+{day:"Saturday",type:"scrimmage",label:"Scrimmage — High Intensity",duration:"90 min",intensity:"High",
+sessions:[
+{name:"Warm-Up",time:"15 min",items:["Full protocol + mental prep talk"]},
+{name:"Scrimmage",time:"70 min",items:["Full 2 × 35 min halves or 3 × 20 min thirds","Last high-volume scrimmage before taper","Focus: intensity, communication, leadership"]},
+{name:"Cool-Down",time:"5 min",items:["Stretch","Note areas needing improvement before tryouts"]},
+]},
+{day:"Sunday",type:"rest",label:"Full Rest",duration:"—",intensity:"Rest",
+sessions:[{name:"Rest Day",time:"—",items:["Full rest — you've earned it","Reflect on progress over past 4 weeks","Plan tryout week mentality"]}]},
+]
+},
+{
+name:"Week 5", dates:"Days 29–35", theme:"Taper & Sharpen",
+focus:"Reduce volume, maintain sharpness — freshen legs for tryouts",
+days:[
+{day:"Monday",type:"technical",label:"Technical Polish",duration:"45 min",intensity:"Medium",
+sessions:[
+{name:"Warm-Up",time:"10 min",items:["Light jog + ball mastery"]},
+{name:"Technical Focus",time:"25 min",items:["Work on your weakest technical skill from past 4 weeks","First touch, weak foot, or heading","Quality over quantity — slow down, do it right"]},
+{name:"Light Core",time:"8 min",items:["Plank 45 sec × 3","Dead bugs × 10 × 3","Glute bridges × 15 × 3"]},
+]},
+{day:"Tuesday",type:"fitness",label:"Short Sharp Intervals",duration:"40 min",intensity:"Medium-High",
+sessions:[
+{name:"Warm-Up",time:"10 min",items:["Full dynamic warm-up"]},
+{name:"Short Intervals (REDUCED VOLUME)",time:"22 min",items:["6 × 40m sprints at 90% — full rest","3 × 100m at 80% — full rest","Total sprint volume ~50% of Week 4"]},
+{name:"Agility Drills",time:"6 min",items:["T-drill × 3","5-10-5 × 3","Keep quality high, not quantity"]},
+]},
+{day:"Wednesday",type:"rest",label:"Full Rest",duration:"—",intensity:"Rest",
+sessions:[{name:"Rest Day",time:"—",items:["Complete rest mid-week","Legs should feel fresh by Friday"]}]},
+{day:"Thursday",type:"technical",label:"Tryout Simulation Session",duration:"50 min",intensity:"Medium",
+sessions:[
+{name:"Warm-Up",time:"10 min",items:["Simulate a typical tryout warm-up routine"]},
+{name:"Tryout Skills Practice",time:"30 min",items:["Juggling control × 2 min","Dribble course at pace × 5","Passing accuracy to targets × 30 passes","Shooting: 10 near post, 10 far post, 5 volleys","Heading: 10 reps"]},
+{name:"Mental Walkthrough",time:"10 min",items:["Visualize arriving at tryouts confident","Review strengths: what do you do BEST?","Set 2–3 goals for tryout performance"]},
+]},
+{day:"Friday",type:"fitness",label:"Light Activation",duration:"30 min",intensity:"Low-Medium",
+sessions:[
+{name:"Light Workout",time:"30 min",items:["Easy 10-min jog","3 × 30m light strides at 75%","Agility ladder easy passes × 6","Ball touches 10 min","No heavy lifting or sprinting"]},
+]},
+{day:"Saturday",type:"scrimmage",label:"Light Pickup / Skills Game",duration:"60 min",intensity:"Medium",
+sessions:[
+{name:"Friendly Pickup or Skills",time:"60 min",items:["Keep it fun — small-sided game","No intense sprinting, just sharp play","Enjoy the game — confidence is key"]},
+]},
+{day:"Sunday",type:"rest",label:"Full Rest",duration:"—",intensity:"Rest",
+sessions:[{name:"Rest Day",time:"—",items:["Full rest","Lay out kit for tryouts week","Eat well: carbs + protein Sunday night","Get 9 hours of sleep"]}]},
+]
+},
+{
+name:"Week 6", dates:"Days 36–42", theme:"Tryout Week — Stay Sharp",
+focus:"Keep legs sharp without accumulated fatigue. Arrive fresh and confident.",
+days:[
+{day:"Monday",type:"technical",label:"Light Technical + Activation",duration:"35 min",intensity:"Low-Medium",
+sessions:[
+{name:"Activation",time:"35 min",items:["Easy jog 8 min","Ball mastery 10 min (familiar patterns only)","4 × 20m light strides","5 min juggling challenge","Stretch & relax"]},
+]},
+{day:"Tuesday",type:"fitness",label:"Pre-Tryout Activation",duration:"25 min",intensity:"Low",
+sessions:[
+{name:"Activation Only",time:"25 min",items:["10 min easy jog","Dynamic stretches","3 × 20m strides at 70%","No fatigue — just wake the legs up"]},
+]},
+{day:"Wednesday",type:"rest",label:"Rest / Prepare",duration:"—",intensity:"Rest",
+sessions:[{name:"Rest",time:"—",items:["Full rest or 15-min walk only","Focus on sleep and hydration","Eat well — complex carbs + lean protein"]}]},
+{day:"Thursday",type:"technical",label:"Day-Before Prep",duration:"25 min",intensity:"Low",
+sessions:[
+{name:"Light Prep",time:"25 min",items:["Easy jog 8 min","10 min ball touches (sole rolls, passes, light dribbling)","5 × light explosive skips","Visualize your best performance"]},
+]},
+{day:"Friday",type:"tryout",label:"TRYOUT DAY 1",duration:"—",intensity:"Max",
+sessions:[
+{name:"TRYOUT",time:"—",items:["Arrive early, warm up properly","Show your strengths in the first 10 minutes","Communicate constantly — coaches love it","Work hard even without the ball","Play your natural game — trust your training"]},
+]},
+{day:"Saturday",type:"tryout",label:"TRYOUT DAY 2 (if 2-day)",duration:"—",intensity:"Max",
+sessions:[
+{name:"TRYOUT",time:"—",items:["Same mindset as Day 1","If sore: foam roll + light jog beforehand","Show improvement from yesterday's feedback","Be a great teammate — coaches watch everything","Have fun. You're ready."]},
+]},
+]
+},
+];
+
+const intensityClass = {
+"Very High":"int-very-high","High":"int-high","Medium-High":"int-med-high",
+"Medium":"int-medium","Low-Medium":"int-low-med","Low":"int-low",
+"Rest":"int-rest","Max":"int-max"
+};
+
+const typeClass = {
+technical:"type-technical", fitness:"type-fitness", recovery:"type-recovery",
+scrimmage:"type-scrimmage", rest:"type-rest", tryout:"type-tryout"
+};
+
+function buildUI() {
+const tabsEl = document.getElementById('weekTabs');
+const panelsEl = document.getElementById('weekPanels');
+
+weeks.forEach((week, wi) => {
+// Tab
+const tab = document.createElement('button');
+tab.className = 'week-tab' + (wi === 0 ? ' active' : '');
+tab.innerHTML = `<span>${week.name}</span><span class="tab-sub">${week.dates}</span>`;
+tab.addEventListener('click', () => switchWeek(wi));
+tabsEl.appendChild(tab);
+
+// Panel
+const panel = document.createElement('div');
+panel.className = 'week-panel' + (wi === 0 ? ' active' : '');
+panel.id = `panel-${wi}`;
+
+// Week header
+panel.innerHTML = `
+<div class="week-header">
+<div class="week-title">${week.name}: ${week.theme}</div>
+<div class="week-dates">${week.dates}</div>
+<div class="week-focus">${week.focus}</div>
+</div>
+<div class="days-list" id="days-${wi}"></div>
+`;
+panelsEl.appendChild(panel);
+
+// Days
+const daysEl = panel.querySelector(`#days-${wi}`);
+week.days.forEach((day, di) => {
+const card = document.createElement('div');
+card.className = `day-card ${typeClass[day.type] || 'type-rest'}`;
+
+const sessionsHTML = day.sessions.map(s => `
+<div class="session-block">
+<div class="session-name-row">
+<span class="session-name">${s.name}</span>
+<span class="session-time">${s.time}</span>
+</div>
+<div class="session-items">
+${s.items.map(item => `<div class="session-item">${item}</div>`).join('')}
+</div>
+</div>
+`).join('');
+
+const intCls = intensityClass[day.intensity] || 'int-rest';
+const durHTML = day.duration !== '—' ? `<span class="day-duration">${day.duration}</span>` : '';
+
+card.innerHTML = `
+<div class="day-header">
+<div class="day-dot"></div>
+<div class="day-info">
+<div class="day-date">${day.day}</div>
+<div class="day-label">${day.label}</div>
+</div>
+<div class="day-meta">
+${durHTML}
+<span class="intensity-badge ${intCls}">${day.intensity}</span>
+</div>
+<span class="day-chevron">▾</span>
+</div>
+<div class="day-body">${sessionsHTML}</div>
+`;
+
+card.querySelector('.day-header').addEventListener('click', () => {
+card.classList.toggle('open');
+});
+
+daysEl.appendChild(card);
+});
+});
+
+// Notes
+const notes = [
+["Timing", "All sessions designed for 6–8 PM. Allow 30 min after school before starting."],
+["Hydration", "Drink 16–20 oz water 1–2 hrs before. Add electrolytes after hard sessions."],
+["Nutrition", "Carbs before training (rice, pasta, banana). Protein within 30 min after."],
+["Sleep", "9 hours per night is ideal for 13–15 year olds in active training."],
+["Injury", "Never skip warm-up. Report any knee or ankle pain immediately."],
+["Load", "Weeks 1–2: Base. Weeks 3–4: Peak load. Weeks 5–6: Taper & sharpen."],
+];
+
+const notesHTML = `
+<div class="notes-section">
+<div class="notes-header">Program Notes</div>
+${notes.map(([l,d]) => `<div class="note-row"><div class="note-label">${l}</div><div class="note-text">${d}</div></div>`).join('')}
+</div>
+`;
+panelsEl.insertAdjacentHTML('beforeend', notesHTML);
+
+panelsEl.insertAdjacentHTML('beforeend', `
+<div class="footer">6-Week Soccer Tryout Prep · Ages 13–15</div>
+`);
+}
+
+function switchWeek(wi) {
+document.querySelectorAll('.week-tab').forEach((t,i) => t.classList.toggle('active', i===wi));
+document.querySelectorAll('.week-panel').forEach((p,i) => p.classList.toggle('active', i===wi));
+window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+buildUI();
+</script>
+
+</body>
+</html>
